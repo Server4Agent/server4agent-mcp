@@ -102,6 +102,21 @@ How it fits together:
 - Tools that delete or overwrite are marked destructive, so your host can ask
   you before it runs one.
 
+## Plans
+
+Every plan has an account-wide budget cap. Custom domains connect with
+`add_domain` and count across the account, one per live project. Full
+limits and prices: https://www.server4agent.com/pricing
+
+| Plan | Price per month | Live public projects | Custom domains |
+|---|---|---|---|
+| Free | $0 | 1 | None |
+| Solo | $19 | 2 | 2 |
+| Starter | $29 | 3 | 3 |
+| Pro | $99 | 10 | 10 |
+| Business | $299 | 30 | 30 |
+| Enterprise | Custom | Unlimited | Unlimited |
+
 ## Tools
 
 41 tools. `[read-only]` never writes; `[destructive]` may delete or
