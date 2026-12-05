@@ -119,7 +119,7 @@ limits and prices: https://www.server4agent.com/pricing
 
 ## Tools
 
-41 tools. `[read-only]` never writes; `[destructive]` may delete or
+42 tools. `[read-only]` never writes; `[destructive]` may delete or
 overwrite.
 
 ### Servers
@@ -133,6 +133,7 @@ A server is a sized compute box. Projects live inside it and share its resources
 - `control_server` `[destructive]`: Pause a server (stop), resume it (start), or reboot it (restart).
 - `delete_server` `[destructive]`: Tear down a server and every project on it.
 - `get_usage` `[read-only]`: Get the account's AI spend and budget: how much has been spent this billing period, the plan's included credits, any budget cap, and whether new tasks are blocked (with the reason).
+- `set_budget_cap`: Set the account's budget cap, the monthly AI spend at which new agent tasks stop, or lower the one already set.
 
 ### Projects
 

@@ -38,7 +38,7 @@ into a file.
 
 ## Tools
 
-41 tools. `[read-only]` never writes; `[destructive]` may delete or
+42 tools. `[read-only]` never writes; `[destructive]` may delete or
 overwrite, so confirm with the user before calling one.
 Each line is the tool's first sentence. Its full description and arguments
 come with the tool from the MCP server.
@@ -61,6 +61,8 @@ A server is a sized compute box. Projects live inside it and share its resources
   Tear down a server and every project on it.
 - `get_usage()` `[read-only]`
   Get the account's AI spend and budget: how much has been spent this billing period, the plan's included credits, any budget cap, and whether new tasks are blocked (with the reason).
+- `set_budget_cap(budget_cap_usd)`
+  Set the account's budget cap, the monthly AI spend at which new agent tasks stop, or lower the one already set.
 
 ### Projects
 

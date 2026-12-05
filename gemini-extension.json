@@ -1,6 +1,6 @@
 {
   "name": "server4agent",
-  "version": "1.0.9+8196176c",
+  "version": "1.0.9+bd0d91c8",
   "description": "MCP server that lets your AI assistant build and deploy apps, hosting each one at a live URL.",
   "mcpServers": {
     "server4agent": {
