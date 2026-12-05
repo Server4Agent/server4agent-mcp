@@ -71,7 +71,7 @@ A project is a workspace plus an app inside a server, with its own slug and URL.
 - `list_templates()` `[read-only]`
   List the available project starters.
 - `create_project(server_id, name?, description?, visibility?, access?, access_password?, lifecycle?, template?, source?, secrets?)`
-  Create a project on a server: the home for one web page, site, app, API or bot, with its own URL at <slug>.apps.server4agent.com.
+  Create a project on a server: the home for one web page, site, app, API or bot, with its own URL at <slug>.apps.server4agent.app.
 - `list_projects(server_id?)` `[read-only]`
   List projects.
 - `get_project(project_id)` `[read-only]`
@@ -141,7 +141,7 @@ Put a running project online with deploy, or, when the user asks for one, start 
 - `get_build(server_id, build_id)` `[read-only]`
   Get a build's status.
 - `deploy(server_id, project_id?)`
-  Deploy a project to its live public URL at <slug>.apps.server4agent.com: the last step in putting a web page, site, app or API online.
+  Deploy a project to its live public URL at <slug>.apps.server4agent.app: the last step in putting a web page, site, app or API online.
 
 ### Custom domains
 

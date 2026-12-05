@@ -94,7 +94,7 @@ How it fits together:
 - A **server** is a sized box (small, medium or large) that holds projects. One
   server holds several.
 - A **project** is a folder plus an app, with its own URL at
-  `<slug>.apps.server4agent.com`. Projects are private until `deploy` makes
+  `<slug>.apps.server4agent.app`. Projects are private until `deploy` makes
   them public.
 - Your assistant writes the code and runs it on the server itself. The agent
   that runs on the server (`start_build`, `prompt`) can build for you when
@@ -140,7 +140,7 @@ A server is a sized compute box. Projects live inside it and share its resources
 A project is a workspace plus an app inside a server, with its own slug and URL. New projects are private: the URL only serves once you make it public.
 
 - `list_templates` `[read-only]`: List the available project starters.
-- `create_project`: Create a project on a server: the home for one web page, site, app, API or bot, with its own URL at &lt;slug&gt;.apps.server4agent.com.
+- `create_project`: Create a project on a server: the home for one web page, site, app, API or bot, with its own URL at &lt;slug&gt;.apps.server4agent.app.
 - `list_projects` `[read-only]`: List projects.
 - `get_project` `[read-only]`: Get a single project: name, slug, description, public URL, listen port, run plan, timestamps.
 - `update_project` `[destructive]`: Rename a project, update its description, change visibility, link access or lifecycle, or correct its run plan.
@@ -185,7 +185,7 @@ Put a running project online with deploy, or, when the user asks for one, start 
 
 - `start_build` `[destructive]`: Have the on-server agent build a web page, site, app or API from a plain-language goal.
 - `get_build` `[read-only]`: Get a build's status.
-- `deploy`: Deploy a project to its live public URL at &lt;slug&gt;.apps.server4agent.com: the last step in putting a web page, site, app or API online.
+- `deploy`: Deploy a project to its live public URL at &lt;slug&gt;.apps.server4agent.app: the last step in putting a web page, site, app or API online.
 
 ### Custom domains
 
