@@ -102,26 +102,36 @@ How it fits together:
 
 ## What the tools can do
 
-The tools act only on your own Server4Agent account and the servers it
-created. In plain words, your assistant can:
+The tools act on your own Server4Agent account and the servers it created.
+In plain words, your assistant can:
 
-- **Run code on your servers.** It writes files, runs shell commands (`exec`),
-  starts apps (`start_app`) and hands a build to the agent on the server
-  (`start_build`, `prompt`). All of it runs on your Server4Agent server,
-  never on your own computer.
+- **Run code on your servers.** Your assistant writes the code itself and runs
+  it there: it writes files (`write_file`), runs shell commands (`exec`) and
+  starts apps (`start_app`). All of it runs on your Server4Agent server,
+  never on your own computer. A browser server (`create_server` with
+  `kind: "browser"`) adds a screen with a browser on it, so your assistant can
+  open and test sites in a real browser.
 - **Publish.** `deploy` puts a project live at its public URL, and
   `add_domain` connects your own domain to it. `get_download_url` and
   `export_project` make a time-limited download link that works for anyone
   who has it.
 - **Change access.** `update_project` makes a project public or private, or
-  puts it behind team sign-in or a password.
+  puts it behind team sign-in or a password. `update_server` sets whether
+  runs on a server may work across its projects.
+- **Let an outside agent platform in.** `connect_agent_environment` lets a
+  hosted agent platform's sessions run their shell, file and code tools inside
+  one of your projects, and `agent_session` starts or stops one of those
+  sessions. `disconnect_agent_environment` stops them and deletes the stored
+  key.
 - **Delete.** Servers, projects, files, secrets and custom domains
   (`delete_server`, `delete_project`, `cleanup_project`, `delete_file`,
   `delete_secret`, `remove_domain`). `disconnect_agent_environment`
   deletes a stored agent environment key.
-- **Spend.** Running servers and the agent on them use the account's credits.
-  New agent tasks stop at the monthly budget cap the account owner sets. Your
-  assistant can lower that cap (`set_budget_cap`) but never raise or remove it.
+- **Spend.** Running servers use the account's credits, and so does the
+  optional agent on the server (`start_build`, `prompt`), which builds only
+  when you ask for it. New agent tasks stop at the monthly budget cap the
+  account owner sets. Your assistant can lower that cap (`set_budget_cap`) but
+  never raise or remove it.
 - **Store secrets.** `set_secret` keeps a value encrypted on the account and
   hands it to your apps as an environment variable.
 
@@ -190,7 +200,7 @@ Env vars for servers and projects. Values are write-only: no tool ever reads one
 Start and keep your app running, drive the shell yourself, or, when the user asks for it, hand work to the agent running on the server.
 
 - `start_app` `[destructive]`: Start a project's app and keep it running: the step that puts a project online after its files are written.
-- `prompt` `[destructive]`: Give the agent on one of the account's own Server4Agent servers a build task in plain language, to carry out on that server.
+- `prompt` `[destructive]`: Ask the optional agent on one of the account's own Server4Agent servers to work on that server's projects: answer a question a build asked, change what it built, or take on new work there.
 - `exec` `[destructive]`: Run a shell command on one of the account's own Server4Agent servers and return its output.
 - `get_run` `[read-only]`: Get a run's status, its latest progress note, the agent's final response, and what it changed in the workspace (commit, branch, files).
 - `get_logs` `[read-only]`: Read the latest log tails from a server: one entry per log file that a project's processes have written (each long-running process appends to .server4agent/&lt;name&gt;.log in its project folder).
@@ -225,7 +235,7 @@ Serve a public project at a domain the user owns, with HTTPS issued automaticall
 
 Run the tools of a hosted agent platform's sessions inside a project instead of the platform's sandbox. The server sleeps between sessions and wakes for each one.
 
-- `connect_agent_environment`: Connect a hosted agent platform's self-hosted environment to a project, so that platform's agent sessions run their tools (shell, files, code) inside the project's folder on this server instead of in the platform's own sandbox.
+- `connect_agent_environment` `[destructive]`: Connect a hosted agent platform's self-hosted environment to a project, so that platform's agent sessions run their tools (shell, files, code) inside the project's folder on this server instead of in the platform's own sandbox.
 - `list_agent_environments` `[read-only]`: List the agent environments connected to a project, with each one's status: connecting, ready (waiting for a session), running (a session is working in the project), paused (the project or server is paused) or error, with the problem in words.
 - `agent_session` `[destructive]`: Start or stop the executor for one hosted agent session in a project, for a platform whose sessions each bring their own environment.
 - `disconnect_agent_environment` `[destructive]`: Disconnect an agent environment from a project.

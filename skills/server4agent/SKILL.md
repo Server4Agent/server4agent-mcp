@@ -109,7 +109,7 @@ Start and keep your app running, drive the shell yourself, or, when the user ask
 - `start_app(project_id, command, name?)` `[destructive]`
   Start a project's app and keep it running: the step that puts a project online after its files are written.
 - `prompt(server_id, prompt, project_id?, follow_up_of?)` `[destructive]`
-  Give the agent on one of the account's own Server4Agent servers a build task in plain language, to carry out on that server.
+  Ask the optional agent on one of the account's own Server4Agent servers to work on that server's projects: answer a question a build asked, change what it built, or take on new work there.
 - `exec(server_id, command, project_id?)` `[destructive]`
   Run a shell command on one of the account's own Server4Agent servers and return its output.
 - `get_run(server_id, run_id)` `[read-only]`
@@ -158,7 +158,7 @@ Serve a public project at a domain the user owns, with HTTPS issued automaticall
 
 Run the tools of a hosted agent platform's sessions inside a project instead of the platform's sandbox. The server sleeps between sessions and wakes for each one.
 
-- `connect_agent_environment(project_id, provider, environment_id?, key)`
+- `connect_agent_environment(project_id, provider, environment_id?, key)` `[destructive]`
   Connect a hosted agent platform's self-hosted environment to a project, so that platform's agent sessions run their tools (shell, files, code) inside the project's folder on this server instead of in the platform's own sandbox.
 - `list_agent_environments(project_id)` `[read-only]`
   List the agent environments connected to a project, with each one's status: connecting, ready (waiting for a session), running (a session is working in the project), paused (the project or server is paused) or error, with the problem in words.
