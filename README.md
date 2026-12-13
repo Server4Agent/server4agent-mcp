@@ -99,8 +99,34 @@ How it fits together:
 - Your assistant writes the code and runs it on the server itself. The agent
   that runs on the server (`start_build`, `prompt`) can build for you when
   you ask for it, and spends the account's AI budget.
-- Tools that delete or overwrite are marked destructive, so your host can ask
-  you before it runs one.
+
+## What the tools can do
+
+The tools act only on your own Server4Agent account and the servers it
+created. In plain words, your assistant can:
+
+- **Run code on your servers.** It writes files, runs shell commands (`exec`),
+  starts apps (`start_app`) and hands a build to the agent on the server
+  (`start_build`, `prompt`). All of it runs on your Server4Agent server,
+  never on your own computer.
+- **Publish.** `deploy` puts a project live at its public URL, and
+  `add_domain` connects your own domain to it. `get_download_url` and
+  `export_project` make a time-limited download link that works for anyone
+  who has it.
+- **Change access.** `update_project` makes a project public or private, or
+  puts it behind team sign-in or a password.
+- **Delete.** Servers, projects, files, secrets and custom domains
+  (`delete_server`, `delete_project`, `cleanup_project`, `delete_file`,
+  `delete_secret`, `remove_domain`). `disconnect_agent_environment`
+  deletes a stored agent environment key.
+- **Spend.** Running servers and the agent on them use the account's credits.
+  New agent tasks stop at the monthly budget cap the account owner sets. Your
+  assistant can lower that cap (`set_budget_cap`) but never raise or remove it.
+- **Store secrets.** `set_secret` keeps a value encrypted on the account and
+  hands it to your apps as an environment variable.
+
+Tools that delete or overwrite are marked destructive, so your host can ask
+you before it runs one.
 
 ## Plans
 
@@ -164,8 +190,8 @@ Env vars for servers and projects. Values are write-only: no tool ever reads one
 Start and keep your app running, drive the shell yourself, or, when the user asks for it, hand work to the agent running on the server.
 
 - `start_app` `[destructive]`: Start a project's app and keep it running: the step that puts a project online after its files are written.
-- `prompt` `[destructive]`: Send a freeform prompt to the on-server agent.
-- `exec` `[destructive]`: Run a shell command on the server and return its output.
+- `prompt` `[destructive]`: Give the agent on one of the account's own Server4Agent servers a build task in plain language, to carry out on that server.
+- `exec` `[destructive]`: Run a shell command on one of the account's own Server4Agent servers and return its output.
 - `get_run` `[read-only]`: Get a run's status, its latest progress note, the agent's final response, and what it changed in the workspace (commit, branch, files).
 - `get_logs` `[read-only]`: Read the latest log tails from a server: one entry per log file that a project's processes have written (each long-running process appends to .server4agent/&lt;name&gt;.log in its project folder).
 

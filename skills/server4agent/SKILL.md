@@ -109,9 +109,9 @@ Start and keep your app running, drive the shell yourself, or, when the user ask
 - `start_app(project_id, command, name?)` `[destructive]`
   Start a project's app and keep it running: the step that puts a project online after its files are written.
 - `prompt(server_id, prompt, project_id?, follow_up_of?)` `[destructive]`
-  Send a freeform prompt to the on-server agent.
+  Give the agent on one of the account's own Server4Agent servers a build task in plain language, to carry out on that server.
 - `exec(server_id, command, project_id?)` `[destructive]`
-  Run a shell command on the server and return its output.
+  Run a shell command on one of the account's own Server4Agent servers and return its output.
 - `get_run(server_id, run_id)` `[read-only]`
   Get a run's status, its latest progress note, the agent's final response, and what it changed in the workspace (commit, branch, files).
 - `get_logs(server_id, project_id?, lines?)` `[read-only]`
