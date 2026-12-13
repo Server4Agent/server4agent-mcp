@@ -55,6 +55,26 @@ Start the server and VS Code opens a browser to sign in. There is no key to
 copy, and you can revoke the sign-in from the dashboard. The tools are then
 available to Copilot Chat in agent mode.
 
+### Cursor
+
+This repository is a Cursor plugin: the skill plus this server, in one
+install. Or add the server alone to `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "server4agent": {
+      "url": "https://mcp.server4agent.com"
+    }
+  }
+}
+```
+
+Cursor opens a browser to sign in the first time it connects, so there is no
+key to copy. The tools are then available to Cursor's agent: it writes the
+code, and Server4Agent runs it on your server and publishes it at a live
+URL.
+
 ### GitHub Copilot CLI and other hosts
 
 Add `https://mcp.server4agent.com` as a remote MCP server. A host that supports OAuth opens a

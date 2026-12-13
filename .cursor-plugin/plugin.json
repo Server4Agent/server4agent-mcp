@@ -1,0 +1,23 @@
+{
+  "name": "server4agent",
+  "displayName": "Server4Agent",
+  "version": "1.0.9+22372a51",
+  "description": "Publish the apps your AI builds. Web pages, sites, APIs, bots and scheduled jobs go live at their own URL on a server that keeps them running.",
+  "author": {
+    "name": "Server4Agent"
+  },
+  "homepage": "https://www.server4agent.com",
+  "repository": "https://github.com/Server4Agent/server4agent-mcp",
+  "license": "MIT",
+  "logo": "icon.png",
+  "keywords": [
+    "hosting",
+    "deploy",
+    "mcp",
+    "server",
+    "websites",
+    "bots",
+    "automation"
+  ],
+  "mcpServers": "./.cursor-plugin/mcp.json"
+}
